@@ -34,6 +34,23 @@ app.get("/items", (req, res) => {
   res.json(items);
 });
 
+app.get("/items/:id", (req, res) => {
+  const { id } = req.params;
+
+  if (!id) {
+    return res.status(400).json({ error: "Invalid ID" });
+  }
+
+  const items = readData();
+  const item = items.find((item) => item.id === id);
+
+  if (!item) {
+    return res.status(404).json({ error: "Item not found" });
+  }
+
+  res.json(item);
+});
+
 app.post("/items", (req, res) => {
   const items = readData();
   const newItem = {
