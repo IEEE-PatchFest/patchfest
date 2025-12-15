@@ -1,10 +1,25 @@
 import express from "express";
-import storage from "./storage/index.js";
+import fs from "fs";
+import path from "path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+const dataFilePath = path.resolve("data.json");
+
+function readData() {
+  if (!fs.existsSync(dataFilePath)) {
+    fs.writeFileSync(dataFilePath, JSON.stringify([]));
+  }
+  const raw = fs.readFileSync(dataFilePath, "utf-8");
+  return JSON.parse(raw);
+}
+
+function writeData(data) {
+  fs.writeFileSync(dataFilePath, JSON.stringify(data, null, 2));
+}
 
 app.get("/health", (req, res) => {
   res.status(200).json({ ok: true });
@@ -14,29 +29,22 @@ app.get("/", (req, res) => {
   res.send("Backend starter running. Edit src/server.js to begin!");
 });
 
-app.post("/items", (req, res) => {
-  const item = storage.add(req.body);
-  res.status(201).json(item);
-});
-
 app.get("/items", (req, res) => {
-  res.json(storage.getAll());
+  const items = readData();
+  res.json(items);
 });
 
-app.delete("/items/:id", (req, res) => {
-  const { id } = req.params;
+app.post("/items", (req, res) => {
+  const items = readData();
+  const newItem = {
+    id: Date.now().toString(),
+    ...req.body,
+  };
 
-  if (!id) {
-    return res.status(400).json({ error: "Invalid ID" });
-  }
+  items.push(newItem);
+  writeData(items);
 
-  const removed = storage.remove(id);
-
-  if (!removed) {
-    return res.status(404).json({ error: "Item not found" });
-  }
-
-  res.json({ message: "Item deleted successfully" });
+  res.status(201).json(newItem);
 });
 
 app.listen(PORT, () => {
