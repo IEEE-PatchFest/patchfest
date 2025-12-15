@@ -133,4 +133,12 @@ This workflow teaches open-source collaboration.
 
 This project will grow through teamwork, learning, and collaboration during PatchFest.
 
+## 📡 API Reference
+
+### Health Check
+**GET /health**
+
+Response:
+```json
+{ "ok": true }
 

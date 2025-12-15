@@ -9,6 +9,7 @@ app.use(express.json());
 
 const dataFilePath = path.resolve("data.json");
 
+// ---- Helper functions ----
 function readData() {
   if (!fs.existsSync(dataFilePath)) {
     fs.writeFileSync(dataFilePath, JSON.stringify([]));
@@ -21,6 +22,7 @@ function writeData(data) {
   fs.writeFileSync(dataFilePath, JSON.stringify(data, null, 2));
 }
 
+// ---- Routes ----
 app.get("/health", (req, res) => {
   res.status(200).json({ ok: true });
 });
@@ -29,28 +31,19 @@ app.get("/", (req, res) => {
   res.send("Backend starter running. Edit src/server.js to begin!");
 });
 
+// ---- GET all items ----
 app.get("/items", (req, res) => {
   const items = readData();
+
+  // Handle empty list case
+  if (items.length === 0) {
+    return res.json([]);
+  }
+
   res.json(items);
 });
 
-app.get("/items/:id", (req, res) => {
-  const { id } = req.params;
-
-  if (!id) {
-    return res.status(400).json({ error: "Invalid ID" });
-  }
-
-  const items = readData();
-  const item = items.find((item) => item.id === id);
-
-  if (!item) {
-    return res.status(404).json({ error: "Item not found" });
-  }
-
-  res.json(item);
-});
-
+// ---- Add new item ----
 app.post("/items", (req, res) => {
   const items = readData();
   const newItem = {
