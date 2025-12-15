@@ -61,13 +61,24 @@ Each of these features will be added through the issues already listed in this r
 ## 🧱 How the Project Works
 
 The backend runs on Express.js and is structured like this:
-patchfest/
-│
+patchfest-backend/
 ├── src/
-│ └── server.js # Main backend server file
-│
-├── package.json # Dependencies and scripts
-└── README.md # Documentation
+│   ├── server.js            # Main Express server
+│   ├── routes/              # API routes
+│   │   └── index.js
+│   ├── controllers/         # Route logic
+│   │   └── healthController.js
+│   ├── services/            # Data & storage logic
+│   │   └── storageService.js
+│   ├── middlewares/         # Custom middleware
+│   │   └── errorHandler.js
+│   └── utils/               # Helper utilities
+│       └── logger.js
+├── package.json             # Dependencies and scripts
+├── package-lock.json        # Locked dependency versions
+├── .gitignore               # Ignored files
+└── README.md                # Project documentation
+
 
 ### Key Components:
 - **src/server.js** → The main server file where API routes will be added  
