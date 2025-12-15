@@ -6,7 +6,16 @@ export const memoryStorage = {
   },
 
   add(item) {
-    data.push(item);
-    return item;
+    const newItem = { id: Date.now().toString(), ...item };
+    data.push(newItem);
+    return newItem;
+  },
+
+  remove(id) {
+    const index = data.findIndex((item) => item.id === id);
+    if (index === -1) return false;
+
+    data.splice(index, 1);
+    return true;
   },
 };
