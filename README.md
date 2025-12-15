@@ -106,31 +106,29 @@ the backend is running successfully.
 
 This workflow teaches open-source collaboration.
 
----
 
 ## 🗂️ Roadmap
 
-- [ ] Add CRUD API routes  
-- [ ] Add JSON/database storage layer  
-- [ ] Add input validation  
-- [ ] Add proper error handling  
-- [ ] Add logging  
-- [ ] Add rate limiting  
-- [ ] Add metrics endpoint  
-- [ ] Add API documentation  
-- [ ] Add automated tests  
-- [ ] Improve developer documentation  
 
----
 
 ## 🎉 Why This Project Is Perfect for PatchFest
 
-- Easy to understand  
-- Beginner-friendly  
-- Designed specifically for contributions  
-- Minimal setup so everyone can build  
-- Clear issues guide all development steps  
 
 This project will grow through teamwork, learning, and collaboration during PatchFest.
+
+
+## Project Structure
+
+The repository layout (minimal starter):
+
+patchfest/
+├── src/
+│   ├── server.js       # Main backend server file (existing)
+│   ├── index.js        # Placeholder entry (added)
+│   └── config.js       # Placeholder configuration (added)
+├── package.json        # Dependencies and scripts
+└── README.md           # Project documentation
+
+Files added as placeholders to get contributors started: `src/index.js` and `src/config.js`.
 
 
