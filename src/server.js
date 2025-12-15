@@ -31,24 +31,22 @@ app.get("/", (req, res) => {
   res.send("Backend starter running. Edit src/server.js to begin!");
 });
 
-// ---- GET all items ----
-app.get("/items", (req, res) => {
-  const items = readData();
+// ---- CREATE new item/user/task ----
+app.post("/create", (req, res) => {
+  const body = req.body;
 
-  // Handle empty list case
-  if (items.length === 0) {
-    return res.json([]);
+  // Validate request body
+  if (!body || Object.keys(body).length === 0) {
+    return res.status(400).json({
+      error: "Request body is required",
+    });
   }
 
-  res.json(items);
-});
-
-// ---- Add new item ----
-app.post("/items", (req, res) => {
   const items = readData();
+
   const newItem = {
     id: Date.now().toString(),
-    ...req.body,
+    ...body,
   };
 
   items.push(newItem);

@@ -135,10 +135,16 @@ This project will grow through teamwork, learning, and collaboration during Patc
 
 ## 📡 API Reference
 
-### Health Check
-**GET /health**
+### Create Item / User / Task
+**POST /create**
 
-Response:
+Creates a new resource and stores it.
+
+#### Request Body
 ```json
-{ "ok": true }
+{
+  "name": "Sample item",
+  "type": "task"
+}
+
 
